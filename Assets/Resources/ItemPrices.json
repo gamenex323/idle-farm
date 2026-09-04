@@ -1,0 +1,73 @@
+{
+  "items": {
+    
+    "Sushi": 25.0,
+    "Burger" : 15.0,
+    "Fries" : 20.0,
+    "Pizza" : 30.0,
+    "SweetPopCorn" : 35.0,
+
+    "Fish": 20.0,
+    "VeganBurger" : 25.0,
+    "Shrimps" : 30.0,
+    "Lasania" : 35.0,
+    
+    "Juice" : 15.0,
+    
+    "CashCounter_1" : 100,
+    "CashCounter_1_Mart_2" : 300,
+
+    "BurgerKitchen" : 150,
+    "BurgerRack" : 200,
+    "WheatFarm" : 250,
+    
+    "WheatFarm_1_Mart_2" : 350,
+    
+    "FishKitchen" : 400,
+    "FishRack" : 450,
+
+    "Cashier_1" : 150,
+    "CornsFarm" : 250,
+    
+    "PopCornKitchen" : 300,
+    "PopCornRack" : 350,
+
+    "TomattoFarm" : 400,
+    
+    "VeganBurgerKitchen" : 450,
+    "VeganBurgerRack" : 500,
+    
+    "HrTable" : 500,
+
+    "PotatoFarm": 1000,
+
+    "FriesKitchen" : 1250,
+    "FriesRack" : 1500,
+    
+    "ShrimpsKitchen" : 800,
+    "ShrimpsRack" : 1200,
+
+    "CashCounter_2" : 1750,
+
+    "RiceFarm":  2000,
+    "OnionFarm" : 2250,
+    
+    "PizzaKitchen" :2500,
+    "PizzaRack" : 3000,
+    
+    "LasaniaKitchen" : 3500,
+    "LasaniaRack" : 3750,
+    
+    "JuiceRack" : 3500,
+
+    "Cashier_2" : 1500,
+    
+    "SushiKitchen" : 4000,
+    "SushiRack": 4500,
+    
+    "KitchenUpgrade_1" : 180,
+    "KitchenUpgrade_2" : 240,
+    "KitchenUpgrade_3" : 300
+    
+  }
+}

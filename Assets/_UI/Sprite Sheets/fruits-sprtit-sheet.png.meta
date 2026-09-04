@@ -1,0 +1,1051 @@
+fileFormatVersion: 2
+guid: 0f1b09825c1d1409f9c68a4c21c2fd40
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_0
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 1341
+        width: 233
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 291ecee59b75e442a8264a2f2377bfec
+      internalID: 1777396011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_1
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1341
+        width: 233
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 200254ffde698450da0e8064eeff84e4
+      internalID: 1668214400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_2
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 1341
+        width: 233
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bba0cc0eb55ee4ee9909cda9cf60783b
+      internalID: -1779650795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 1341
+        width: 233
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09e53197a2f72400f9957178398fad1d
+      internalID: -335719718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 1341
+        width: 233
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67b69cfd448634a7087b9492dacca529
+      internalID: -1324035609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 1341
+        width: 233
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fc5cb13c9bda43d2b1702082101655c
+      internalID: 1268362042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1599
+        y: 1341
+        width: 233
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84e37a01834774fff874ef184c49c21d
+      internalID: 2047835159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 1086
+        width: 164
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22b24b114c5444736ae0662103f9f3aa
+      internalID: -1572125712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_8
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 1086
+        width: 164
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21af828f25adf4ac2910ea66cb1f0f4b
+      internalID: 713433086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_9
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 1086
+        width: 164
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 987b3389c7fba4699af7d2def2ec709b
+      internalID: 2072180355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_10
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 1086
+        width: 164
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42ae393569b7d4a2b8189d8ae5a18d31
+      internalID: -868209853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 1086
+        width: 164
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9a83b9ed1b494d36852a9d9358574e4
+      internalID: -210684253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_12
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 1086
+        width: 164
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13d17adb1161e445c85dcfe55216ddeb
+      internalID: 156001941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_13
+      rect:
+        serializedVersion: 2
+        x: 1637
+        y: 1086
+        width: 165
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f80270296c1f044099b4697f9c437a44
+      internalID: -406657871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_14
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 834
+        width: 206
+        height: 229
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fd6cd8aaada74334bbbaa8fb1adf325
+      internalID: 1042147389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_15
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 834
+        width: 206
+        height: 229
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f4162406ee6f40a397176c282af7bc5
+      internalID: 1700341569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_16
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 834
+        width: 206
+        height: 229
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a5b5cad572824ff19f403b338431be6
+      internalID: 1266455672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_17
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 834
+        width: 206
+        height: 229
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fa0ab3e5bd5348dba8861f7167c6d28
+      internalID: 1858928281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_18
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 834
+        width: 206
+        height: 229
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 003f1c3f5fda846f4a6961897e723532
+      internalID: -792058570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 834
+        width: 206
+        height: 229
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df0c0f76411f844b386ce0fd93f23c5c
+      internalID: -798288933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_20
+      rect:
+        serializedVersion: 2
+        x: 1613
+        y: 834
+        width: 206
+        height: 229
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a27bfccfe76944dd8eef0a6feb439db
+      internalID: -876324571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_21
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 563
+        width: 184
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4648984170014119805de6feccb32dc
+      internalID: 1357286414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_22
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 563
+        width: 184
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 107f706b802a84417a1915aaf0ef9ee8
+      internalID: 545352609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_23
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 563
+        width: 184
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89749cc8bdc5b480d975220938a68af0
+      internalID: 213982929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_24
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 563
+        width: 184
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36010baedec0149bbb028e80518520d4
+      internalID: -1276860016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_25
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 563
+        width: 184
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57e5a239dcf2f4884a9f853052104aa6
+      internalID: -2023537363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_26
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 563
+        width: 184
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04b7b3ff0b0f6463c96da7f4b03fc13b
+      internalID: 780452279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_27
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 563
+        width: 184
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb4ab775387e945deb690ec7e0b743ab
+      internalID: 2093825623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_28
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 303
+        width: 214
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b1a166dda8184c78911a30b38e139a4
+      internalID: -846608594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_29
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 303
+        width: 214
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b27b212a37a804187a5690b87f86cb91
+      internalID: 2107392120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_30
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 303
+        width: 214
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65acf0cd73ae94a0d93a73f0c093783c
+      internalID: -1125011804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_31
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 303
+        width: 214
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b50ace3e4d3ec4533b1a3e8ae6f49b78
+      internalID: -1167601118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_32
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 303
+        width: 214
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96000111fb47243a393826d1efd44f7b
+      internalID: -1020047549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_33
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 303
+        width: 214
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a86c0918f08d14197a805375a26e7033
+      internalID: 1784611356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_34
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 303
+        width: 214
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d2d40b9968744a26b64ea2cc67e787a
+      internalID: -375032701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_35
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 63
+        width: 238
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 938b19bcdcb9941b4be34c18bc70d363
+      internalID: 1079771591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_36
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 63
+        width: 238
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9014844fdf09b4ccdafab4990395a261
+      internalID: -259012687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_37
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 63
+        width: 238
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aafdf965925e4d80b3c846e21bcd4bf
+      internalID: -35906112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_38
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 63
+        width: 238
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84780b6d00ac3400282e93100965d1b6
+      internalID: 1854139154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_39
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 63
+        width: 238
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f24c4958a20744778bf5e24e02b3771
+      internalID: 341429652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_40
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 63
+        width: 238
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d73388dd25ad0491da36b104d6e4f37b
+      internalID: -338898729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fruits-sprtit-sheet_41
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 63
+        width: 238
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73af13d52652c424b9cf83be4d8b632c
+      internalID: 2086563426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      fruits-sprtit-sheet_0: 1777396011
+      fruits-sprtit-sheet_1: 1668214400
+      fruits-sprtit-sheet_10: -868209853
+      fruits-sprtit-sheet_11: -210684253
+      fruits-sprtit-sheet_12: 156001941
+      fruits-sprtit-sheet_13: -406657871
+      fruits-sprtit-sheet_14: 1042147389
+      fruits-sprtit-sheet_15: 1700341569
+      fruits-sprtit-sheet_16: 1266455672
+      fruits-sprtit-sheet_17: 1858928281
+      fruits-sprtit-sheet_18: -792058570
+      fruits-sprtit-sheet_19: -798288933
+      fruits-sprtit-sheet_2: -1779650795
+      fruits-sprtit-sheet_20: -876324571
+      fruits-sprtit-sheet_21: 1357286414
+      fruits-sprtit-sheet_22: 545352609
+      fruits-sprtit-sheet_23: 213982929
+      fruits-sprtit-sheet_24: -1276860016
+      fruits-sprtit-sheet_25: -2023537363
+      fruits-sprtit-sheet_26: 780452279
+      fruits-sprtit-sheet_27: 2093825623
+      fruits-sprtit-sheet_28: -846608594
+      fruits-sprtit-sheet_29: 2107392120
+      fruits-sprtit-sheet_3: -335719718
+      fruits-sprtit-sheet_30: -1125011804
+      fruits-sprtit-sheet_31: -1167601118
+      fruits-sprtit-sheet_32: -1020047549
+      fruits-sprtit-sheet_33: 1784611356
+      fruits-sprtit-sheet_34: -375032701
+      fruits-sprtit-sheet_35: 1079771591
+      fruits-sprtit-sheet_36: -259012687
+      fruits-sprtit-sheet_37: -35906112
+      fruits-sprtit-sheet_38: 1854139154
+      fruits-sprtit-sheet_39: 341429652
+      fruits-sprtit-sheet_4: -1324035609
+      fruits-sprtit-sheet_40: -338898729
+      fruits-sprtit-sheet_41: 2086563426
+      fruits-sprtit-sheet_5: 1268362042
+      fruits-sprtit-sheet_6: 2047835159
+      fruits-sprtit-sheet_7: -1572125712
+      fruits-sprtit-sheet_8: 713433086
+      fruits-sprtit-sheet_9: 2072180355
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,7 @@
+Add the BGS IAP Manager prefab to your game scene to handle in-app purchases. In the InApp Scriptable Object, define products by setting their product type (consumable, non-consumable, or subscription), quantity, product ID, and success message. Ensure you include a subscription product in the setup.
+
+For each in-app purchase button, attach the InAppBtnHandler script and assign the correct product ID from the InApp Scriptable Object, based on the product index.
+
+To reward the user, use the appropriate functions for each product type: ProcessConsumablePurchase, ProcessNonConsumablePurchase, or ProcessSubscriptionPurchase. Implement a switch-case logic based on product ID to deliver the specific reward.
+
+A Purchase Restore function is available for iOS applications, allowing users to restore previously purchased non-consumable items or subscriptions.

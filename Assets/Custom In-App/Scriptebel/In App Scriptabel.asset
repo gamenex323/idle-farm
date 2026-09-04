@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6e56da918c5084d980e691c6b1b9a1, type: 3}
+  m_Name: In App Scriptabel
+  m_EditorClassIdentifier: 
+  products:
+  - productId: com.idlechef.gems1
+    productType: 0
+    quantity: 1000
+    rewardMessage: success
+  - productId: com.idlechef.gems2
+    productType: 0
+    quantity: 2000
+    rewardMessage: success
+  - productId: com.idlechef.gems3
+    productType: 0
+    quantity: 3000
+    rewardMessage: success
+  - productId: com.idlechef.noads
+    productType: 1
+    quantity: 1
+    rewardMessage: success
+  subscriptions:
+  - Name: 
+    StartDateTime: 
+    EndDateTime: 

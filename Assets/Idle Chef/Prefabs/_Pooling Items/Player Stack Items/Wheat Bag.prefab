@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7645918346021253035
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      propertyPath: m_Name
+      value: Wheat Bag
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1572683608847541515}
+  m_SourcePrefab: {fileID: 100100000, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+--- !u!1 &7411425150520791802 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+  m_PrefabInstance: {fileID: 7645918346021253035}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1572683608847541515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7411425150520791802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5d99518e2e8e4080aaf5f1d83713c1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  poolItemId: 0
+  height: 1.1977317
+  lowerHeight: 0
+  multiplier: 1
+  meshRenderer: {fileID: 9068657110121689903}
+--- !u!23 &9068657110121689903 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: e43b7c1aa0c5d354fb3908009970c4c3, type: 3}
+  m_PrefabInstance: {fileID: 7645918346021253035}
+  m_PrefabAsset: {fileID: 0}

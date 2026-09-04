@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe1e5ef645b445c4ca05d64b62897950, type: 3}
+  m_Name: HDKSettings
+  m_EditorClassIdentifier: 
+  _version: 10.0
+  _buildNumber: 100
+  _orientation: 0
+  _applyKeystore: 0
+  _sdkLogs: 1
+  _debugConsole: 0
+  _maxMediationDebugger: 0
+  _internetRequired: 1
+  _useBannerBackgroundColor: 0
+  _bannerColor: 1
+  _bannerPosition: 7
+  _mrecPosition: 0
+  _enableIAP: 0
+  _androidInAppIdentifiers: []
+  _iOSInAppIdentifiers: []
+  _platform: 1
+  _android_IDs:
+    _gameName: Pixel Fill
+    _bundleID: com.alnasr.puzzles.pixelfill
+    _admobAppID: ca-app-pub-3679576828463889~4050520363
+    _admobAppOpenAdID: ca-app-pub-3679576828463889/8280842163
+    _admobBannerAdID: 
+    _admobInterstitialAdID: 
+    _admobRewardedAdID: 
+    _appOpenAdIDMax: 
+    _bannerAdID: 28269165676e31d1
+    _mRecAdID: 
+    _interstitialAdID: 57367000b0fb9c48
+    _rewardedVideoAdID: f411355c86b5d2d6
+    _GA_GameKey: 349ae72a0f3ee5ac1a7f0af09617ccab
+    _GA_SecretKey: 105c324c17499b25105de7b40d513ac18fd01149
+  _iOS_IDs:
+    _gameName: 'Farm of a Chef: Farm Game'
+    _bundleID: com.idlechef.arcadeidle
+    _admobAppID: ca-app-pub-3679576828463889~2770130960
+    _admobAppOpenAdID: ca-app-pub-3679576828463889/3966279676
+    _admobBannerAdID: 
+    _admobInterstitialAdID: 
+    _admobRewardedAdID: 
+    _appOpenAdIDMax: 
+    _bannerAdID: 2f204c1a065fdf26
+    _mRecAdID: 
+    _interstitialAdID: 99519a61d63f5b6b
+    _rewardedVideoAdID: 5eaa0ac31d8b8892
+    _GA_GameKey: ebd8e82ccae2fcb534895030f9a4158f
+    _GA_SecretKey: 18fe41f5798d2be320a46dabec41f371122d9856
