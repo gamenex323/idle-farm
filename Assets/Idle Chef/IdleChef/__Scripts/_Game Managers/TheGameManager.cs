@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
@@ -28,6 +29,9 @@ public class TheGameManager : SingletonBase<TheGameManager>
    private int currentAssignedWareHouse;
    private int losingCustomers;
    private int shelverRackOnLowStack;
+   
+    public GameObject martSwitcher;
+   
    [ShowInInspector] public string DataKey => IdleChefGameData.id;
 
    #region Properties
@@ -58,6 +62,20 @@ public class TheGameManager : SingletonBase<TheGameManager>
    private void Start()
    {
       DataFileHandler.LoadItemPrices();
+   }
+
+   private void Update()
+   {
+      PlayerPrefs.SetFloat("GameTime",  PlayerPrefs.GetFloat("GameTime") + Time.deltaTime);
+      print("Game Time: " + PlayerPrefs.GetFloat("GameTime"));
+      if (PlayerPrefs.GetFloat("GameTime") >= RemoteConfigController.Instance.timeToSwitchMartButtonActive)
+      {
+         martSwitcher.SetActive(true);
+      }
+      else
+      {
+         martSwitcher.SetActive(false);
+      }
    }
 
    #region Controls

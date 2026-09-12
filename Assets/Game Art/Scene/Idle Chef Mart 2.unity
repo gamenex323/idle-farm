@@ -23365,6 +23365,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1049952744}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1050973951 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4240067765813645240, guid: 09458cb8ea1b44bf3872dda31f20e8d9, type: 3}
+  m_PrefabInstance: {fileID: 1646979450}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1052729348
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34001,6 +34006,7 @@ MonoBehaviour:
   achievementsManager: {fileID: 1060193686}
   bear: {fileID: 1505213189}
   currentCustomerInStore: 0
+  martSwitcher: {fileID: 1050973951}
 --- !u!1 &1547344104 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 946233529663908198, guid: e204bcfb5bf5a4e2690f7fdf8f5ce386, type: 3}

@@ -179,8 +179,8 @@ namespace AlNasrReactors.Modules
 		{
 			if(!await Tasks.Delay(1f))
 				return;
-
-			_async = SceneManager.LoadSceneAsync(1);
+			
+			_async = SceneManager.LoadSceneAsync((int)RemoteConfigController.Instance.martIndex);
 			_async.allowSceneActivation = false;
 		}
 		private void Update()

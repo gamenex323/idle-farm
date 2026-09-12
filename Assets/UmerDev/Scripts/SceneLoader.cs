@@ -20,25 +20,14 @@ public class SceneLoader : MonoBehaviour
     public void StartLoading()
     {
         loadingBar.fillAmount = 0f;
-       //loadingBar.DOFillAmount(0.5f, fillDuration).SetEase(Ease.Linear)
         loadingBar.DOFillAmount(0.5f, fillDuration).SetEase(Ease.Linear)
-        .OnComplete(() =>
-        {
-                //Zohaib
-            //AdsManagerWrapper.Instance.ShowAppOpen();
-            // GalyAdsHandler.Instance.ShowAppOpen();
-            // GalyAdsHandler.Instance.isCalledOnLoading=true;//adeel
-        loadingBar.DOFillAmount(1f, fillDuration).SetEase(Ease.Linear)
-        .OnComplete(() =>
-        {
-            LoadNextScene();
-        });
-        });
+        .OnComplete(LoadNextScene);
 
     }
 
     void LoadNextScene()
     {
+        nextSceneIndex = (int)RemoteConfigController.Instance.martIndex;
         SceneManager.LoadScene(nextSceneIndex);
     }
 }

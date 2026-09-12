@@ -22378,6 +22378,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1047078506 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4240067765813645240, guid: 09458cb8ea1b44bf3872dda31f20e8d9, type: 3}
+  m_PrefabInstance: {fileID: 1032130079}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1056645932 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6405413301471480312, guid: 09458cb8ea1b44bf3872dda31f20e8d9, type: 3}
@@ -40236,6 +40241,7 @@ MonoBehaviour:
   achievementsManager: {fileID: 997556132}
   bear: {fileID: 5713515951300841508}
   currentCustomerInStore: 0
+  martSwitcher: {fileID: 1047078506}
 --- !u!1001 &1989504558
 PrefabInstance:
   m_ObjectHideFlags: 0

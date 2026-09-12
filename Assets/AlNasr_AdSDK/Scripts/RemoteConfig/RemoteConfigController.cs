@@ -10,6 +10,8 @@ public class RemoteConfigController : MonoBehaviour
     public long numberOfLevelsFailToShowAds = 2;
     public long numberOfHomeButtonToShowAd = 2;
     public long numberOfInterstitialToShowRemoveAds = 2;
+    public long timeToSwitchMartButtonActive = 2;
+    public long martIndex = 2;
     public long numberOfSecondsToShowAd = 60;
     public bool isTimeBaseAdStrategyActive = false;
     public bool isDirectAdStrategyActive = false;
@@ -22,6 +24,8 @@ public class RemoteConfigController : MonoBehaviour
     private const string IsTimeBaseAdStrategyActiveKey = "IsTimeBaseAdStrategyActive";
     private const string IsDirectAdStrategyActiveKey = "IsDirectAdStrategyActive";
     private const string NumberOfInterstitialToShowRemoveAdsKey = "RemoveAdsAfterInterstitial";
+    private const string TimeToSwitchMartButtonActiveKey = "TimeToSwitchMartButtonActive";
+    private const string MartIndexKey = "MartIndex";
     public bool isRemoteConfigValuesFetched = false;
     public static RemoteConfigController Instance;
 
@@ -163,6 +167,32 @@ public class RemoteConfigController : MonoBehaviour
         else
         {
             Debug.Log("Remote config data object does not contain a key: " + NumberOfInterstitialToShowRemoveAdsKey);
+        }
+        if (remoteConfigDataObject.Keys.Contains(MartIndexKey))
+        {
+            var configValueInString =
+                remoteConfigDataObject.GetValue(MartIndexKey).StringValue;
+            if (long.TryParse(configValueInString, out var value))
+            {
+                martIndex = value;
+            }
+        }
+        else
+        {
+            Debug.Log("Remote config data object does not contain a key: " + MartIndexKey);
+        }
+        if (remoteConfigDataObject.Keys.Contains(TimeToSwitchMartButtonActiveKey))
+        {
+            var configValueInString =
+                remoteConfigDataObject.GetValue(TimeToSwitchMartButtonActiveKey).StringValue;
+            if (long.TryParse(configValueInString, out var value))
+            {
+                timeToSwitchMartButtonActive = value;
+            }
+        }
+        else
+        {
+            Debug.Log("Remote config data object does not contain a key: " + TimeToSwitchMartButtonActiveKey);
         }
     }
 }
