@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _iOSFrameworkAdSupport: 1
   _iOSFrameworkAdServices: 1
-  _iOSFrameworkAppTrackingTransparency: 1
+  _iOSFrameworkAppTrackingTransparency: 0
   _iOSFrameworkStoreKit: 1
   _androidPermissionInternet: 1
   _androidPermissionInstallReferrerService: 1

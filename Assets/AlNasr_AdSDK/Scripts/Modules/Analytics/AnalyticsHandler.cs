@@ -27,7 +27,28 @@ namespace AlNasrReactors.Modules.Analytics
             GameAnalytics.Initialize();
             GameAnalyticsILRD.SubscribeMaxImpressions();
             FirebaseInit();
+#if Adjust
+            MaxSdkCallbacks.Interstitial.OnAdRevenuePaidEvent += OnMaxAdRevenuePaidEvent;
+            MaxSdkCallbacks.Rewarded.OnAdRevenuePaidEvent += OnMaxAdRevenuePaidEvent;
+            MaxSdkCallbacks.Banner.OnAdRevenuePaidEvent += OnMaxAdRevenuePaidEvent;
+            MaxSdkCallbacks.MRec.OnAdRevenuePaidEvent += OnMaxAdRevenuePaidEvent;
+            MaxSdkCallbacks.AppOpen.OnAdRevenuePaidEvent += OnMaxAdRevenuePaidEvent;
+#endif
         }//Init() end
+
+#if Adjust
+        private void OnMaxAdRevenuePaidEvent(string adUnitId, MaxSdkBase.AdInfo impressionData)
+        {
+            if (impressionData == null) return;
+            AdjustSdk.AdjustAdRevenue adjustAdRevenue = new AdjustSdk.AdjustAdRevenue("applovin_max_sdk");
+            adjustAdRevenue.SetRevenue(impressionData.Revenue, "USD");
+            adjustAdRevenue.AdRevenueNetwork = impressionData.NetworkName;
+            adjustAdRevenue.AdRevenueUnit = impressionData.AdUnitIdentifier;
+            adjustAdRevenue.AdRevenuePlacement = impressionData.Placement;
+
+            AdjustSdk.Adjust.TrackAdRevenue(adjustAdRevenue);
+        }
+#endif
 
         private void FirebaseInit()
         {  

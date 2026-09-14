@@ -18,17 +18,17 @@ public class AppTrackking : MonoBehaviour
     {
         var status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
 
-        // if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED)
-        // {
-        //     ATTrackingStatusBinding.RequestAuthorizationTracking((newStatus) =>
-        //     {
-        //         Debug.Log("ATT Status: " + newStatus);
-        //     });
-        // }
-        // else
-        // {
-        //     Debug.Log("ATT Already Determined: " + status);
-        // }
+        if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED)
+        {
+            // ATTrackingStatusBinding.RequestAuthorizationTracking((newStatus) =>
+            // {
+            //     Debug.Log("ATT Status: " + newStatus);
+            // });
+        }
+        else
+        {
+            Debug.Log("ATT Already Determined: " + status);
+        }
     }
 #endif
 }

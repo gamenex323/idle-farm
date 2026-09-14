@@ -67,7 +67,7 @@ public class TheGameManager : SingletonBase<TheGameManager>
    private void Update()
    {
       PlayerPrefs.SetFloat("GameTime",  PlayerPrefs.GetFloat("GameTime") + Time.deltaTime);
-      print("Game Time: " + PlayerPrefs.GetFloat("GameTime"));
+      //print("Game Time: " + PlayerPrefs.GetFloat("GameTime"));
       if (PlayerPrefs.GetFloat("GameTime") >= RemoteConfigController.Instance.timeToSwitchMartButtonActive)
       {
          martSwitcher.SetActive(true);

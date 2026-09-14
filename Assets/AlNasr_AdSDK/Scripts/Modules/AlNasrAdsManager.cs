@@ -1,4 +1,4 @@
-﻿using AlNasrReactors.Base;
+using AlNasrReactors.Base;
 using AlNasrReactors.Data;
 using AlNasrReactors.Modules.Ads;
 using AlNasrReactors.Modules.Analytics;
@@ -341,6 +341,9 @@ namespace AlNasrReactors.Modules
 					Debug.Log("App Open Ad loaded successfully");
 
 					_admobAppOpenAd = ad;
+#if Adjust
+					_admobAppOpenAd.OnAdPaid += TrackAdMobPaidAd;
+#endif
 				});
 		}//LoadAdMobAppOpenAd() end
 
@@ -349,6 +352,9 @@ namespace AlNasrReactors.Modules
 			_admobBanner = new GoogleMobileAds.Api.BannerView(AlNasrSDKSettings.Instance.GameIds.AdmobBannerAdID, 
 				AdSize.Banner, AdPosition.Bottom);
 			
+#if Adjust
+			_admobBanner.OnAdPaid += TrackAdMobPaidAd;
+#endif
 			_admobBanner.OnBannerAdLoaded += () =>
 			{
 				_admobBannerLoaded = true;
@@ -383,6 +389,9 @@ namespace AlNasrReactors.Modules
 					_admobInterstitialLoaded = true;
 					// Save reference
 					_admobInterstitial = ad;
+#if Adjust
+					_admobInterstitial.OnAdPaid += TrackAdMobPaidAd;
+#endif
 				});
 		}
 
@@ -403,8 +412,21 @@ namespace AlNasrReactors.Modules
 
 					_admobRewarded = ad;
 					_admobRewardedLoaded = true;
+#if Adjust
+					_admobRewarded.OnAdPaid += TrackAdMobPaidAd;
+#endif
 				});
 		}//LoadAdMobRewarded() end
+
+#if Adjust
+		private void TrackAdMobPaidAd(GoogleMobileAds.Api.AdValue adValue)
+		{
+			if (adValue == null) return;
+			AdjustSdk.AdjustAdRevenue adjustAdRevenue = new AdjustSdk.AdjustAdRevenue("admob_sdk");
+			adjustAdRevenue.SetRevenue(adValue.Value / 1000000.0, adValue.CurrencyCode);
+			AdjustSdk.Adjust.TrackAdRevenue(adjustAdRevenue);
+		}
+#endif
 
 		#endregion
 

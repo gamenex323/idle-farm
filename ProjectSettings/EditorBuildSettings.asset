@@ -15,3 +15,4 @@ EditorBuildSettings:
     path: Assets/Game Art/Scene/Idle Chef Mart 2.unity
     guid: 2c32d07ef77674c4590e91d70f6b4ab0
   m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0
