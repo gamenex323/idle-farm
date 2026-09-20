@@ -78,6 +78,7 @@ public class TheGameManager : SingletonBase<TheGameManager>
       }
    }
 
+   
    #region Controls
    
    #region Racks Addition

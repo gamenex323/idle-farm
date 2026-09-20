@@ -1,5 +1,4 @@
-using AlNasrReactors.Data;
-using AlNasrReactors.Modules;
+
 using IdleChef;
 using UnityEngine;
 using UnityEngine.UI;
@@ -99,7 +98,10 @@ public class BoosterButton : MonoBehaviour
     //         Advertisements.Instance.ShowRewardedVideo(EnableBooster);
     //     }
     //    // EnableBooster();//adeel
-            AlNasrAdsManager.Instance.ShowRewardedVideoAd(RewardedPlacement.Claim,EnableBooster);
+            AdsManager.Instance.ShowRewardAd(s=>
+            {
+                EnableBooster();
+            });
     }
 
     public void EnableBooster()

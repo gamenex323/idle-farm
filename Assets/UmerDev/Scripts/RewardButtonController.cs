@@ -1,4 +1,4 @@
-using AlNasrReactors.Modules;
+
 using UnityEngine;
 
 public class RewardButtonController : MonoBehaviour
@@ -17,7 +17,7 @@ public class RewardButtonController : MonoBehaviour
     void CheckRewardAdStatus()
     {
         return;
-        if(AlNasrAdsManager.Instance.IsRewardedAdReady())
+        if(AdsManager.Instance.CheckRewardIsAvailable())
             this.gameObject.SetActive(true);
         else
             this.gameObject.SetActive(false);//adeel

@@ -1,4 +1,4 @@
-using AlNasrReactors.Modules;
+
 using IdleChef;
 using UnityEngine;
 
@@ -34,12 +34,12 @@ namespace IdleChef
         public void HideBanner()
         {
             //GalyAdsHandler.Instance.Destro_Banner();//adeel
-            AlNasrAdsManager.Instance.HideBanner();
+            AdsManager.Instance.HideBanner();
         }
         public void ShowBanner()
         {
            // GalyAdsHandler.Instance.Show_BannerAd();//adeel
-           AlNasrAdsManager.Instance.ShowBanner();
+           AdsManager.Instance.ShowBanner();
         }
         void Update()
         {
@@ -71,9 +71,9 @@ namespace IdleChef
         void LoadInterstitial()
         {
             print("Trying to show interstitial ad");
-   //  GalyAdsHandler.Instance.Show_InterstitialAd();//adeel
-        AlNasrAdsManager.Instance.ShowInterstitialAd();
-        interMsg.SetActive(false);
+           //GalyAdsHandler.Instance.Show_InterstitialAd();//adeel
+            AdsManager.Instance.ShowInterstitial();
+            interMsg.SetActive(false);
            // InGameAdsManager.Instance.LoadInterstitial(InterPlacement.AutoInGame, () =>
            // {
            //     interMsg.SetActive(false);

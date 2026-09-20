@@ -1,8 +1,4 @@
 using System;
-using AlNasrReactors;
-using AlNasrReactors.Base;
-using AlNasrReactors.Data;
-using AlNasrReactors.Modules;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -17,9 +13,7 @@ using UnityEngine;
         private bool _canShowTimerAD;
         private bool _canShowRemoveAdsPanel;
         public static AdsCall Instance;
-        public void ShowInterstitial() => AlNasrAdsManager.Instance.ShowInterstitialAd(InterPlacement.HomeButton, InterstitialSuccess, InterstitialFailure);
-        private void InterstitialSuccess() => AlNasrLogs.ShowMessage("CallBack received after Interstitial Ad successfully viewed!");
-        private void InterstitialFailure() => AlNasrLogs.ShowMessage("CallBack received after Interstitial Ad failed to view!");
+        public void ShowInterstitial() => AdsManager.Instance.ShowInterstitial();
         private void Start()
         {
             Instance = this;
@@ -196,7 +190,7 @@ using UnityEngine;
         }
         public void ShowInterstitialAD()
         {
-            if (!AlNasrPrefsHandler.SDKRemoveAd)
+            if (!AdsManager.Instance.CheckIsRemoveAdsBought())
             {
                 ShowInterstitial();
                 RemoveAdsPanelShown();

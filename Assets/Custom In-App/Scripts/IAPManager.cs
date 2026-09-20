@@ -2,7 +2,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using AlNasrReactors.Modules;
 using Unity.Services.Core;
 using Unity.Services.Core.Environments;
 using UnityEngine;
@@ -309,9 +308,9 @@ void OnPurchasesFetched(Orders purchases)
                 removeAds = true;
          
             PlayerPrefs.SetInt("RemoveAds", 1);
-                AlNasrAdsManager.Instance.RemoveAllAds();
+                AdsManager.Instance.OnRemoveADBought();
             if(PurchaseUIManager.ins)
-                        PurchaseUIManager.ins.removeAdsBtn.SetActive(false);
+                PurchaseUIManager.ins.removeAdsBtn.SetActive(false);
 
             //if banner is active and user bought remove ads the banner will automatically hide
             // HideBanner();
