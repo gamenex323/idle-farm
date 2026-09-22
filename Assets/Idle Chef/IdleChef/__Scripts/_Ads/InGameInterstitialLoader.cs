@@ -68,6 +68,12 @@ namespace IdleChef
         {
             currentTime = 0;
         }
+
+        public void CancelLoadInterstitial()
+        {
+            CancelInvoke(nameof(LoadInterstitial));
+            interMsg.SetActive(false);
+        }
         void LoadInterstitial()
         {
             print("Trying to show interstitial ad");

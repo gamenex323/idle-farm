@@ -107,6 +107,7 @@ public class BoosterButton : MonoBehaviour
     public void EnableBooster()
     {
         InGameInterstitialLoader.Instance.ResetAdTimer();
+        InGameInterstitialLoader.Instance.CancelLoadInterstitial();
         
 
         switch (boosterType)
