@@ -15,6 +15,7 @@ public class RemoteConfigController : MonoBehaviour
     public long numberOfSecondsToShowAd = 60;
     public bool isTimeBaseAdStrategyActive = false;
     public bool isDirectAdStrategyActive = false;
+    public bool internetConnectivity = false;
     
     private const string NumberOfLevelsCompleteToActivateAdsKey = "NumberOfLevelsCompleteToActivateAds";
     private const string NumberOfLevelsCompleteToShowAdKey = "NumberOfLevelsCompleteToShowAd";
@@ -26,6 +27,7 @@ public class RemoteConfigController : MonoBehaviour
     private const string NumberOfInterstitialToShowRemoveAdsKey = "RemoveAdsAfterInterstitial";
     private const string TimeToSwitchMartButtonActiveKey = "TimeToSwitchMartButtonActive";
     private const string MartIndexKey = "MartIndex";
+    private const string InternetConnectivity = "InternetConnectivity";
     public bool isRemoteConfigValuesFetched = false;
     public static RemoteConfigController Instance;
 
@@ -180,6 +182,19 @@ public class RemoteConfigController : MonoBehaviour
         else
         {
             Debug.Log("Remote config data object does not contain a key: " + MartIndexKey);
+        }
+        if (remoteConfigDataObject.Keys.Contains(InternetConnectivity))
+        {
+            var configValueInString =
+                remoteConfigDataObject.GetValue(InternetConnectivity).StringValue;
+            if (bool.TryParse(configValueInString, out var value))
+            {
+                internetConnectivity = value;
+            }
+        }
+        else
+        {
+            Debug.Log("Remote config data object does not contain a key: " + InternetConnectivity);
         }
         if (remoteConfigDataObject.Keys.Contains(TimeToSwitchMartButtonActiveKey))
         {
