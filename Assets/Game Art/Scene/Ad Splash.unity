@@ -1343,7 +1343,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: enableAdmobTestAds
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: rewardedNetworkType
@@ -1355,7 +1355,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: enableApplovinTestAds
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: interstitialNetworkType

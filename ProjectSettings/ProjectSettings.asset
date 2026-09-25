@@ -1005,11 +1005,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 0
   windowsGamepadBackendHint: 0
-  cloudProjectId: c3281d63-1b44-4dbd-b675-e03e585adc0e
+  cloudProjectId: 7fc8afed-6aa3-4476-961e-9bebe4579718
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: com.idlechef.arcadeidle
-  organizationId: alnasrinovation
+  projectName: Idle Chef
+  organizationId: developernasr
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
