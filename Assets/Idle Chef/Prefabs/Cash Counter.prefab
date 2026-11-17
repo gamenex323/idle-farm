@@ -61,6 +61,9 @@ MonoBehaviour:
   _currentGameCustomerInDeal: {fileID: 0}
   basketPoint: {fileID: 0}
   inGameCashier: {fileID: 2776711273553327460}
+  queueSpacing: 1
+  queueDirectionOverride: {x: 0, y: 0, z: 0}
+  rerouteAfter: 4
 --- !u!65 &4883732875492064229
 BoxCollider:
   m_ObjectHideFlags: 0

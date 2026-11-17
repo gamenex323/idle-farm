@@ -72,11 +72,18 @@ public static class DataFileHandler
         }
     }
     
+    static readonly HashSet<string> Dishes = new HashSet<string>
+    {
+        "Sushi", "Burger", "Fries", "Pizza", "SweetPopCorn", "Fish", "VeganBurger", "Shrimps", "Lasania", "Juice"
+    };
+
     public static float GetItemPrice(string itemName)
     {
         if (itemPrices.items.ContainsKey(itemName))
         {
-            return itemPrices.items[itemName];
+            // [Economy] newLowEconomy: dishes follow the income scale, everything else (unlocks) the cost scale
+            var raw = itemPrices.items[itemName];
+            return Dishes.Contains(itemName) ? ABTestConfig.Income(raw) : ABTestConfig.Price(raw);
         }
         else
         {

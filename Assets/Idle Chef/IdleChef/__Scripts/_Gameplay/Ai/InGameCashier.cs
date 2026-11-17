@@ -12,6 +12,8 @@ public class InGameCashier : MonoBehaviour
 
     [SerializeField] private AnimationsControlls animationsControlls;
 
+    public Transform CashierPoint => cashierPoint; // [QueueFix] used to line customers up on the other side
+
     public void ActivateCashier()
     {
         transform.LookAt(cashierPoint);

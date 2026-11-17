@@ -56,7 +56,7 @@ namespace IdleChef
             else
             {
                 upgradeIcon.sprite = maxIcon;
-                priceText.text = currentUpgrade.price.ToString("F0");
+                priceText.text = ABTestConfig.Price(currentUpgrade.price).ToString("F0");
             }
         }
         
@@ -73,14 +73,14 @@ namespace IdleChef
             else
             {
                 currentUpgrade = upgrades[GetUpgrade()];
-                priceText.text = currentUpgrade.price.ToString("F0");
+                priceText.text = ABTestConfig.Price(currentUpgrade.price).ToString("F0");
                 upgradeIcon.sprite = currentUpgrade.icon;
             }
         }
 
         public void OnClick()
         {
-            if (EconomyManager.Instance.PlayerHasCash(currentUpgrade.price))
+            if (EconomyManager.Instance.PlayerHasCash(ABTestConfig.Price(currentUpgrade.price)))
             {
                 if (!consumeAble)
                 {
@@ -93,7 +93,7 @@ namespace IdleChef
                     IdleChefEventController.AddItemInKitchen?.Invoke(dishType);
                 }
                 
-                EconomyManager.Instance.RemoveCash(currentUpgrade.price);
+                EconomyManager.Instance.RemoveCash(ABTestConfig.Price(currentUpgrade.price));
             }
         }
 

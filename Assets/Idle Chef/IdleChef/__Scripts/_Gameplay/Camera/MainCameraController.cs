@@ -88,18 +88,27 @@ public class MainCameraController : MonoBehaviour
 
     IEnumerator PanWithDelay(Transform t)
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(.6f);
         
         paning = true;
         target = t;
         
+        // [CameraPan] smooth pan: eased in/out, duration from the distance, short hold, eased return that
+        // keeps following the player while it moves
         Vector3 desiredPosition = target.position + cameraVariation.offset;
         IdleChefEventController.onCameraPanStart?.Invoke();
-        transform.DOMove(desiredPosition, .5f).SetDelay(1f).SetEase(Ease.Linear).OnComplete(() =>
+        float d1 = Mathf.Clamp(Vector3.Distance(transform.position, desiredPosition) / 14f, .8f, 1.5f);
+        transform.DOKill();
+        transform.DOMove(desiredPosition, d1).SetEase(Ease.InOutSine).OnComplete(() =>
         {
             target = MainPlayer.Instance.transform;
-            desiredPosition = target.position + cameraVariation.offset;
-            transform.DOMove(desiredPosition, .5f).SetEase(Ease.Linear).SetDelay(2f).OnComplete(() =>
+            var start = transform.position;
+            float d2 = Mathf.Clamp(Vector3.Distance(start, target.position + cameraVariation.offset) / 14f, .8f, 1.5f);
+            DOVirtual.Float(0f, 1f, d2, k =>
+            {
+                var goal = MainPlayer.Instance.transform.position + cameraVariation.offset;
+                transform.position = Vector3.Lerp(start, goal, k);
+            }).SetDelay(1.4f).SetEase(Ease.InOutSine).SetTarget(transform).OnComplete(() =>
             {
                 paning = false;
                 IdleChefEventController.cameraPanComplete?.Invoke();

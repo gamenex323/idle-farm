@@ -70,7 +70,7 @@ public class CharactersUpgrades : MonoBehaviour
     void UpgradeSpeed()
     {
         var speed = speedUpgrades[GetUpgrade("Speed")];
-        if (EconomyManager.Instance.PlayerHasCash(speed.price))
+        if (EconomyManager.Instance.PlayerHasCash(ABTestConfig.Price(speed.price)))
         {
             SaveUpgrade("Speed");
             onUpgrade?.Invoke();
@@ -78,25 +78,41 @@ public class CharactersUpgrades : MonoBehaviour
             PlayerUpgradeAchievementTracking();
             AiSpeedUpgradeAchievementTracking();
             
-            EconomyManager.Instance.RemoveCash(speed.price);
+            EconomyManager.Instance.RemoveCash(ABTestConfig.Price(speed.price));
         }
     }
 
     void UpgradeCapacity()
     {
         var capacity = capacityUpgrades[GetUpgrade("Capacity")];
-        if (EconomyManager.Instance.PlayerHasCash(capacity.price))
+        if (EconomyManager.Instance.PlayerHasCash(ABTestConfig.Price(capacity.price)))
         {
             SaveUpgrade("Capacity");
             onUpgrade?.Invoke();
             PlayerUpgradeAchievementTracking();
             AiCapacityUpgradeAchievementTracking();
-            EconomyManager.Instance.RemoveCash(capacity.price);
+            EconomyManager.Instance.RemoveCash(ABTestConfig.Price(capacity.price));
         }
     }
 
     void UpgradeSpeedWithAd()
     {
+        // [AdsFix] Rewarded ad for the speed upgrade was commented out, so the ad button did nothing.
+        if (GetUpgrade("Speed") >= speedUpgrades.Count) return;
+
+        AdsManager.Instance.ShowRewardAd(_ =>
+        {
+            if (GetUpgrade("Speed") >= speedUpgrades.Count) return;
+            SaveUpgrade("Speed");
+            onUpgrade?.Invoke();
+            UpdateButtons();
+
+            // same as BoosterButton: no interstitial right after a rewarded ad
+            InGameInterstitialLoader.Instance?.ResetAdTimer();
+            InGameInterstitialLoader.Instance?.CancelLoadInterstitial();
+        });
+
+       // Original (old SDK) code kept for reference:
        // SdkAdsCallManager.Instance.LoadRewardedAd(() =>
        // {
        //     var speed = speedUpgrades[GetUpgrade("Speed")];
@@ -108,6 +124,22 @@ public class CharactersUpgrades : MonoBehaviour
 
     void UpgradeCapacityWithAd()
     {
+        // [AdsFix] Rewarded ad for the capacity upgrade was commented out, so the ad button did nothing.
+        if (GetUpgrade("Capacity") >= capacityUpgrades.Count) return;
+
+        AdsManager.Instance.ShowRewardAd(_ =>
+        {
+            if (GetUpgrade("Capacity") >= capacityUpgrades.Count) return;
+            SaveUpgrade("Capacity");
+            onUpgrade?.Invoke();
+            UpdateButtons();
+
+            // same as BoosterButton: no interstitial right after a rewarded ad
+            InGameInterstitialLoader.Instance?.ResetAdTimer();
+            InGameInterstitialLoader.Instance?.CancelLoadInterstitial();
+        });
+
+       // Original (old SDK) code kept for reference:
        // GameAdsManager.Instance.LoadRewardedAd(() =>
        // {
        //     var capacity = capacityUpgrades[GetUpgrade("Capacity")];
@@ -143,6 +175,9 @@ public class CharactersUpgrades : MonoBehaviour
     {
         IdleChefGameData.SetInt(upgrade+playerType, GetUpgrade(upgrade) + 1);
     }
+
+    public int SpeedLevel => GetUpgrade("Speed");        // [Workers] upgrades bought so far
+    public int CapacityLevel => GetUpgrade("Capacity");
 
     int GetUpgrade(string upgrade)
     {
@@ -189,9 +224,9 @@ public class CharactersUpgrades : MonoBehaviour
         }
         else
         {
-            capacityPriceText.text = capacityUpgrades[capacityNumber].price.ToString("F0");
+            capacityPriceText.text = ABTestConfig.Price(capacityUpgrades[capacityNumber].price).ToString("F0");
             capacityGemText.text = capacityUpgrades[capacityNumber].gems.ToString();
-            if (EconomyManager.Instance.PlayerHasCash(capacityUpgrades[capacityNumber].price))
+            if (EconomyManager.Instance.PlayerHasCash(ABTestConfig.Price(capacityUpgrades[capacityNumber].price)))
             {
                 capacityUpgradeButton.interactable = true;
             }
@@ -222,10 +257,10 @@ public class CharactersUpgrades : MonoBehaviour
         }
         else
         {
-            speedPriceText.text = speedUpgrades[speedNumber].price.ToString("F0");
+            speedPriceText.text = ABTestConfig.Price(speedUpgrades[speedNumber].price).ToString("F0");
             speedGemText.text = speedUpgrades[speedNumber].gems.ToString();
             
-            if (EconomyManager.Instance.PlayerHasCash(speedUpgrades[speedNumber].price))
+            if (EconomyManager.Instance.PlayerHasCash(ABTestConfig.Price(speedUpgrades[speedNumber].price)))
             {
                 speedUpgradeButton.interactable = true;
             }

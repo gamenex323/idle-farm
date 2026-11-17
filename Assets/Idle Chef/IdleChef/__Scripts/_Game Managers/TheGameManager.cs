@@ -36,7 +36,16 @@ public class TheGameManager : SingletonBase<TheGameManager>
 
    #region Properties
 
-   public int StoreCapacity => itemRacks.Count * 3;
+   // [Customers] NewGameplay: the start stays calm (3 customers); from the 2nd shelf on, 2 more at once
+   // [Customers] NewGameplay: the store grows with every new item: 3 customers with 1 item, 5 with 2, then +1
+   // per extra item (max 9). Previous gameplay unchanged.
+   // [Customers] RC "customerCount" (3/4/5, default 5) sets the start; 3 = the previous v10 flow
+   public int StoreCapacity => ABTestConfig.NewGameplay
+      ? (itemRacks.Count <= 1 ? ABTestConfig.CustomerCount : Mathf.Min(9, ABTestConfig.CustomerCount + itemRacks.Count))
+      : itemRacks.Count * 3;
+   public int RackCount => itemRacks.Count;
+
+   public IReadOnlyList<ItemPlacementRacks> ItemRacks => itemRacks; // [Pickups] reward scaling
 
    #endregion
    
@@ -68,14 +77,40 @@ public class TheGameManager : SingletonBase<TheGameManager>
    {
       PlayerPrefs.SetFloat("GameTime",  PlayerPrefs.GetFloat("GameTime") + Time.deltaTime);
       //print("Game Time: " + PlayerPrefs.GetFloat("GameTime"));
-      if (PlayerPrefs.GetFloat("GameTime") >= RemoteConfigController.Instance.timeToSwitchMartButtonActive)
-      {
-         martSwitcher.SetActive(true);
-      }
+      bool showMart;
+      if (ABTestConfig.Mart2NeedsProgress)
+         showMart = Mart2Unlocked();
       else
+         showMart = PlayerPrefs.GetFloat("GameTime") >= RemoteConfigController.Instance.timeToSwitchMartButtonActive;
+      if (martSwitcher.activeSelf != showMart)
       {
-         martSwitcher.SetActive(false);
+         martSwitcher.SetActive(showMart);
+         if (showMart) { martSwitcher.transform.localScale = Vector3.zero; martSwitcher.transform.DOScale(1f, .5f).SetEase(Ease.OutBack); }
       }
+   }
+
+   // [Mart2] new installs: mart 2 opens only after 75% of mart 1's unlockable areas are unlocked
+   // (then stays open, also inside mart 2 to come back)
+   const string Mart2OpenKey = "NF_Mart2Open";
+   const float Mart2Share = .75f;
+   GameItemsUnlocker[] _unlockers;
+   float _martCheck;
+
+   bool Mart2Unlocked()
+   {
+      if (PlayerPrefs.GetInt(Mart2OpenKey, 0) == 1) return true;
+      if (!UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Contains("1")) return true; // already in mart 2
+      _martCheck -= Time.unscaledDeltaTime;
+      if (_martCheck > 0) return false;
+      _martCheck = 1f;
+      if (_unlockers == null) _unlockers = FindObjectsByType<GameItemsUnlocker>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+      if (_unlockers.Length == 0) return false;
+      int done = 0;
+      foreach (var u in _unlockers) if (u && u.IsUnlocked) done++;
+      if (done < Mathf.CeilToInt(_unlockers.Length * Mart2Share)) return false;
+      PlayerPrefs.SetInt(Mart2OpenKey, 1);
+      GameProgressTrackingEvents.Instance?.LogProgressionEvent("Mart2_Opened", done, EconomyManager.Instance.GameEconomy);
+      return true;
    }
 
    
@@ -115,7 +150,14 @@ public class TheGameManager : SingletonBase<TheGameManager>
 
    public int GetRandomItemBuyCount()
    {
-      return Mathf.Clamp(itemRacks.Count, 1, 3);
+      if (!ABTestConfig.NewGameplay)
+         return Mathf.Clamp(Mathf.Max(itemRacks.Count, ABTestConfig.CustomerMinItems), 1, 3); // previous gameplay, unchanged
+      // [Fix] customers used to order one item per shelf owned, so with 2 shelves (burger + popcorn) EVERY
+      // customer bought 2. Now each customer buys 1, and 1 in 4 (AB_CustomerExtraItemChance) buys 2 once a
+      // 2nd shelf is open.
+      var count = ABTestConfig.CustomerMinItems;
+      if (itemRacks.Count >= 2 && ABTestConfig.CustomerExtraItemChance > 0f && Random.value < ABTestConfig.CustomerExtraItemChance) count++;
+      return Mathf.Clamp(count, 1, 3);
    }
 
    public (int, int) GetRacksCounts()
@@ -144,16 +186,47 @@ public class TheGameManager : SingletonBase<TheGameManager>
       return p;
    }
    
+   // [PathFix] next free standing point on a rack the customer has not visited yet (round-robin start keeps
+   // customers spread over the racks). Returns null when every rack was visited or has no free spot.
+   public CustomerRackStandingPoint GetCustomerPointExcluding(ICollection<ItemPlacementRacks> visited)
+   {
+      int n = itemRacks.Count;
+      for (int k = 0; k < n; k++)
+      {
+         var rack = itemRacks[(currentAssignedRack + k) % n];
+         if (!rack || (visited != null && visited.Contains(rack))) continue;
+         var p = rack.GetDestination();
+         if (p)
+         {
+            currentAssignedRack += k + 1;
+            return p;
+         }
+      }
+      return null;
+   }
+
    public CustomerRackStandingPoint GetCustomerPoint(ItemsNames itemsNames)
    {
       return itemRacks.FirstOrDefault(x => x.stackItemNames == itemsNames)?.GetDestination();
    }
 
+   // [QueueFix] Before: strict round-robin, so half the customers went to a counter with nobody serving it and
+   // waited there. Now: a counter that is being served (cashier or player there) is always preferred; among
+   // those, the shortest line wins. With nobody serving anywhere, the main (first) counter is used.
    public InGameCashCounter GetCashCounterPoint()
    {
-      InGameCashCounter c = cashCounters[currentAssignedCashCounter % cashCounters.Count];
+      InGameCashCounter best = null;
+      int bestScore = int.MaxValue;
+      for (int i = 0; i < cashCounters.Count; i++)
+      {
+         var c = cashCounters[i];
+         if (!c || !c.isActiveAndEnabled) continue;
+         int score = c.CustomersOnThiRack + (c.IsServed ? 0 : 1000) + i; // + i: ties go to the first counter
+         if (score < bestScore) { bestScore = score; best = c; }
+      }
+      if (!best) best = cashCounters[currentAssignedCashCounter % cashCounters.Count];
       currentAssignedCashCounter++;
-      return c;
+      return best;
    }
 
    public ItemPlacementRacks GetItemRackForShelver()
@@ -165,6 +238,7 @@ public class TheGameManager : SingletonBase<TheGameManager>
    
    public ItemPlacementRacks GetItemRackForShelverOnLowStack()
    {
+      if (itemRacks.Count == 0) return null; // no shelf unlocked yet (was a divide-by-zero)
       shelverRackOnLowStack++;
       ItemPlacementRacks placementRacks = itemRacks[shelverRackOnLowStack % itemRacks.Count];
       return placementRacks;

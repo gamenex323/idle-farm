@@ -32,6 +32,7 @@ namespace IdleChef
     [SerializeField] private bool playerInPlantArea;
 
     [SerializeField] private float cuttingTime, currentCuttingTime;
+    private bool _cutQueued; // [CutFix] one cut per timer tick
 
     [SerializeField] private List<Plant> plants = new List<Plant>();
 
@@ -60,6 +61,7 @@ namespace IdleChef
     {
         mainPlayerStack = GetComponent<MainPlayerStack>();
         animationsControlls = GetComponent<AnimationsControlls>();
+        if (ABTestConfig.HarvestTime > 0) cuttingTime = ABTestConfig.HarvestTime; // [ABTest] AB_HarvestTime (unset = scene value)
         UpgradeValue();
     }
     
@@ -80,7 +82,7 @@ namespace IdleChef
     #region Controlls
 
 
-    public void OnEnterInCashArea(Vector3 spawnPos, float rewardAmount)
+    public void OnEnterInCashArea(Vector3 spawnPos, float rewardAmount, bool sale = true)
     {
         for (int i = 0; i < 20; i++)
         {
@@ -95,7 +97,7 @@ namespace IdleChef
                 cashItem.PlayLocalTween(tweenType,cashItem.position, Vector3.zero + new Vector3(0,1,0),
                     () =>
                     {
-                        AddReward(rewardAmount/20.0f);
+                        AddReward(rewardAmount/20.0f, sale);
                         PoolingManager.Instance.DeSpawn(ItemsNames.Cash, cashItem.gameObject);
                         if(i1 % 2 == 0)SoundsHandler.Instance.PlaySfx("cashcollect");
                     }, 
@@ -107,14 +109,16 @@ namespace IdleChef
         
     }
 
-    public void AddReward(float reward)
+    public void AddReward(float reward, bool sale = false)
     {
-        EconomyManager.Instance.AddCash(reward);
+        EconomyManager.Instance.AddCash(reward, sale);
     }
     
     public void UpgradeValue()
     {
-        mainPlayerStack.SetMaxStack(charactersUpgrades.GetCapacity() == 0 ? 2 : charactersUpgrades.GetCapacity());
+        // [ABTest] AB_StartCarryCapacity shifts the whole capacity curve (start 2 = current game, offset 0)
+        var capacityOffset = ABTestConfig.StartCarryCapacity - 2;
+        mainPlayerStack.SetMaxStack((charactersUpgrades.GetCapacity() == 0 ? 2 : charactersUpgrades.GetCapacity()) + capacityOffset);
         joyStickController.SetSpeed(charactersUpgrades.GetSpeed() == 0 ? 210 : charactersUpgrades.GetSpeed());
     }
 
@@ -129,20 +133,34 @@ namespace IdleChef
         mainPlayerStack.AddStack(I.transform.position, I.transform.eulerAngles);
     }
 
+    // [HarvestAnim] the swing animation is 2.4 s long with one cut in it, while a cut is due every cuttingTime.
+    // Before, the timer and the animation drifted apart (slow swings, missed or doubled cuts = "laggy").
+    // Now the swing plays at the speed that fits one swing per cuttingTime and every swing cuts.
+    private Animator _anim;
+    private float _scanT;
+    const string SwingClip = "Harvesting Idle";
+
     void CutPlants()
     {
-        if (playerInPlantArea && mainPlayerStack.HasSpace())
+        if (!_anim) _anim = GetComponentInChildren<Animator>();
+        bool canCut = playerInPlantArea && mainPlayerStack.HasSpace();
+        if (canCut)
         {
-            currentCuttingTime += Time.deltaTime;
-            if (currentCuttingTime >= cuttingTime )
-            {
-                GetNearestPlant();
-                currentCuttingTime = 0;
-            }
+            _scanT -= Time.deltaTime;
+            if (_scanT <= 0) { _scanT = .15f; GetNearestPlant(); _cutQueued = plants.Count > 0; }
         }
         else
         {
             animationsControlls.SetBool("cut", false);
+            _cutQueued = false;
+        }
+        if (_anim)
+        {
+            float speed = 1f;
+            var info = _anim.GetCurrentAnimatorClipInfo(0);
+            if (canCut && info.Length > 0 && info[0].clip && info[0].clip.name == SwingClip && cuttingTime > 0)
+                speed = Mathf.Clamp(info[0].clip.length / cuttingTime, 1f, 1.9f); // [HarvestAnim] max 1.9x (was 3x: too fast)
+            if (!Mathf.Approximately(_anim.speed, speed)) _anim.speed = speed;
         }
     }
 
@@ -171,6 +189,10 @@ namespace IdleChef
 
     public void OnCutAnimationPlay()
     {
+        if (!playerInPlantArea || !mainPlayerStack.HasSpace()) return;
+        GetNearestPlant(); // plants right under the swing now
+        if (plants.Count == 0) return;
+        _cutQueued = false;
         
         foreach (var plant in plants)
         {
@@ -186,6 +208,7 @@ namespace IdleChef
         
         PlantManager.Instance.PlayEffect(farmType);
         SoundsHandler.Instance.PlaySfx("cut");
+        plants.Clear();
     }
 
     void MaxTextState()
@@ -215,6 +238,8 @@ namespace IdleChef
             playerInPlantArea = true;
             harvestObject.SetActive(true);
             GetNearestPlant();
+            _cutQueued = plants.Count > 0;   // [CutFix] first cut right away on entering the field
+            currentCuttingTime = 0;
         }
     }
 

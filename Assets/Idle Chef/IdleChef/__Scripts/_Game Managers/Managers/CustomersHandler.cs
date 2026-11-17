@@ -40,7 +40,12 @@ public class CustomersHandler : SingletonBase<CustomersHandler>
 
     IEnumerator SpawnCustomer()
     {
-        yield return new WaitForSeconds(spawnDelay);
+        // [ABTest] NewGameplay: customers come a bit more often (AB_CustomerSpawnDelayX, default 0.8)
+        // [Customers] NewGameplay: each newly unlocked item brings customers ~12% faster (down to half the delay)
+        float flow = 1f;
+        if (ABTestConfig.NewGameplay && TheGameManager.Instance)
+            flow = Mathf.Max(.5f, 1f - .12f * Mathf.Max(0, TheGameManager.Instance.RackCount - 1));
+        yield return new WaitForSeconds(spawnDelay * ABTestConfig.CustomerSpawnDelayMultiplier * flow);
         Spawn();
     }
 

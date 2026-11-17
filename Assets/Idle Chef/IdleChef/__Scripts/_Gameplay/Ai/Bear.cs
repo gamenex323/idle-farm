@@ -51,7 +51,7 @@ public class Bear : MonoBehaviour
             if (currentCashStack && aiState == AiStates.BearStates.Collecting)
             {
                 currentCashStack.RemoveAllStack();
-                EconomyManager.Instance.AddCash(currentCashStack.RewardAmount);
+                EconomyManager.Instance.AddCash(currentCashStack.RewardAmount, true); // sales cash
                 currentCashStack = null;
                 aiState = AiStates.BearStates.Idle;
             }

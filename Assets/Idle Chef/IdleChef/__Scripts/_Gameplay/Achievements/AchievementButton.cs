@@ -40,15 +40,15 @@ namespace IdleChef
                 ? InconsHandler.Instance.GetSprite("cash")
                 : InconsHandler.Instance.GetSprite("gems");
             
-            if (myAchievement.IsCollected && myAchievement.saveAchievementProgress)
+            if (myAchievement.IsCollected && (myAchievement.saveAchievementProgress || myAchievement.isDaily))
                 Button.interactable = false;
         }
 
         void GetProgressOnStart()
         {
-            if (myAchievement.saveAchievementProgress)
+            if (myAchievement.saveAchievementProgress || myAchievement.isDaily)
             {
-                myAchievement.currentProgress = IdleChefGameData.GetFloat(myAchievement.achievementText+"Achievement");
+                myAchievement.currentProgress = IdleChefGameData.GetFloat(ProgressKey);
                 myAchievement.currentProgress = Mathf.Clamp(myAchievement.currentProgress, 0, myAchievement.totalProgress);
                 SaveProgress();
                 progressText.text = myAchievement.currentProgress.ToString("F0") + "/" + myAchievement.totalProgress.ToString("F0");
@@ -66,7 +66,7 @@ namespace IdleChef
 
         public void OnClick()
         {
-            if (myAchievement.isCompleted)
+            if (myAchievement.isCompleted && !myAchievement.IsCollected) // [Achievements] no double collect
             {
                 switch (myAchievement.rewardType)
                 {
@@ -109,12 +109,17 @@ namespace IdleChef
 
         void SaveProgress()
         {
-            if(myAchievement.saveAchievementProgress) IdleChefGameData.SetFloat(myAchievement.achievementText+"Achievement", myAchievement.currentProgress);
+            if (myAchievement.saveAchievementProgress || myAchievement.isDaily) IdleChefGameData.SetFloat(ProgressKey, myAchievement.currentProgress);
         }
         
+        // [Daily] daily tasks keep their progress for the day (they used to restart every session)
+        string ProgressKey => myAchievement.isDaily
+            ? "Daily_" + System.DateTime.Now.ToString("yyyyMMdd") + "_" + myAchievement.achievementText + "_Progress"
+            : myAchievement.achievementText + "Achievement";
+
         void IsCollected()
         { 
-            IdleChefGameData.SetBool(myAchievement.achievementType+"Achievement_Collected", true);
+            myAchievement.MarkCollected(); // [Achievements] per-achievement flag (was one flag per type)
         }
         
         void EnableObjectsBasedOnPercentage()

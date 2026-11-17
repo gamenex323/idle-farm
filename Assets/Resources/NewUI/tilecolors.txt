@@ -1,0 +1,9 @@
+shop=61F4A1
+rest=D0FD77
+quest=F0EB67
+kitchen=DCA7FD
+hoverboard=F9A1D1
+no add=F4CE64
+Achievment icon=67BEF0
+setting=64F4DA
+cd-vip-box=B571A4

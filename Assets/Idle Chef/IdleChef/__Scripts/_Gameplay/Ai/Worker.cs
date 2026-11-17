@@ -23,6 +23,20 @@ namespace IdleChef
     [SerializeField] private CharactersUpgrades charactersUpgrades;
     
     
+    // [TempHire] used by the rewarded "try a worker" so the worker is only sent home between jobs
+    public bool IsIdle => shelverStates == AiStates.ShelverStates.Idle && itemPlacementRacks == null && CurrentStackCount == 0;
+
+    public void ForceRelease()
+    {
+        if (itemPlacementRacks) itemPlacementRacks.shelverOnRack = false;
+        RemoveAllStack();
+        itemPlacementRacks = null;
+        storeRack = null;
+        target = idleWaitPoint;
+        shelverStates = AiStates.ShelverStates.Idle;
+        currentTime = 0;
+    }
+
     private void OnEnable()
     {
         shelverStates = AiStates.ShelverStates.Idle;
@@ -51,7 +65,7 @@ namespace IdleChef
     void GetRack()
     {
         itemPlacementRacks = TheGameManager.Instance.GetItemRackForShelverOnLowStack();
-        storeRack = TheGameManager.Instance.GetWareHouse(itemPlacementRacks.stackItemNames);
+        storeRack = itemPlacementRacks ? TheGameManager.Instance.GetWareHouse(itemPlacementRacks.stackItemNames) : null;
         
         if (itemPlacementRacks && storeRack)
         {
@@ -143,8 +157,20 @@ namespace IdleChef
         return !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance;
     }
 
+    // [Workers] NewGameplay: a new worker carries 1 item and each capacity upgrade adds exactly 1; a new worker
+    // walks slower (2.2) and the first speed upgrade brings the normal speed back, later ones go faster as before
+    const float NewWorkerSpeed = 2.2f, NormalWorkerSpeed = 2.85f;
+
     void UpgradeValue()
     {
+        if (ABTestConfig.NewGameplay)
+        {
+            SetMaxStack(1 + charactersUpgrades.CapacityLevel);
+            agent.speed = charactersUpgrades.SpeedLevel <= 0
+                ? NewWorkerSpeed
+                : Mathf.Max(NormalWorkerSpeed, charactersUpgrades.GetSpeed());
+            return;
+        }
         SetMaxStack(charactersUpgrades.GetCapacity() <= 0 ? 1 : charactersUpgrades.GetCapacity());
         agent.speed = charactersUpgrades.GetSpeed() <= 0 ? 2.85f : charactersUpgrades.GetSpeed();
     }

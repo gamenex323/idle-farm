@@ -1,0 +1,19 @@
+{
+    "name": "com.beanbag.adsmanager.editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:354fccde913a51342a791376a22ed01b"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [
+        "Android",
+        "iOS"
+    ],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -75,14 +75,11 @@ public class IAPManager : MonoBehaviour
     }
     private List<ProductDefinition> BuildProductDefinitions()
     {
-        var products = new List<ProductDefinition>
-        {
-            new(InAppProduct.products[0].productId, InAppProduct.products[0].productType),
-                        new(InAppProduct.products[1].productId, InAppProduct.products[1].productType),
-
-            new(InAppProduct.products[2].productId, InAppProduct.products[2].productType)
-
-        };
+        // [IAP fix] fetch every product in the catalog (the No Ads product, index 3, was never fetched,
+        // so "Remove Ads" purchases could not start)
+        var products = new List<ProductDefinition>();
+        foreach (var p in InAppProduct.products)
+            products.Add(new ProductDefinition(p.productId, p.productType));
         return products;
     }
     void OnProductsFetched(List<Product> products)
@@ -269,6 +266,9 @@ void OnPurchasesFetched(Orders purchases)
                 break;
         }
     }
+    // [Economy] cash inside the 3 packs follows the active economy (1000/2000/3000, or 1/3 with newLowEconomy)
+    public static float PackCash(int pack) { return ABTestConfig.Price(1000f * (pack + 1)); }
+
       private void ProcessConsumablePurchase(InAppPurchaseScriptable.ProductInfo productInfo)
     {
         Debug.Log($"Consumable purchased: {productInfo.productId}. Reward: {productInfo.rewardMessage}");
@@ -277,20 +277,20 @@ void OnPurchasesFetched(Orders purchases)
         {
            
             case "com.idlechef.gems1":
-               EconomyManager.Instance.AddCash(1000);
+               EconomyManager.Instance.AddCash(PackCash(0));
                EconomyManager.Instance.AddGems(10);
-               MainPlayer.Instance.PlayCashAddEffect(1000);
+               MainPlayer.Instance.PlayCashAddEffect(PackCash(0));
                //EconomyManager.Instance
                 break;
             case "com.idlechef.gems2":
-                EconomyManager.Instance.AddCash(2000);
+                EconomyManager.Instance.AddCash(PackCash(1));
                 EconomyManager.Instance.AddGems(20);
-               MainPlayer.Instance.PlayCashAddEffect(2000);              
+               MainPlayer.Instance.PlayCashAddEffect(PackCash(1));              
                 break;
             case "com.idlechef.gems3":
-               EconomyManager.Instance.AddCash(3000);
+               EconomyManager.Instance.AddCash(PackCash(2));
                EconomyManager.Instance.AddGems(30);
-               MainPlayer.Instance.PlayCashAddEffect(3000);               
+               MainPlayer.Instance.PlayCashAddEffect(PackCash(2));               
                 break;
             default:
                 Debug.LogWarning($"No specific logic for InGameID: {productInfo.productId}");

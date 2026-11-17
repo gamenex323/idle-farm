@@ -23,6 +23,7 @@ namespace IdleChef
     [Space(10)] 
     [SerializeField] private bool playerInArea;
     [ShowInInspector] private bool Unlocked => GetUnlockedState()>0;
+        public bool IsUnlocked => Unlocked; // [Mart2] used by the mart-2 gate
     
     [Space(10)] 
     [SerializeField] private UnityEvent onAreaUnlock;
@@ -96,7 +97,9 @@ namespace IdleChef
                     if (price <= 0 && !Unlocked)
                     {
                         SetUnlockedStated();
-                        UnlockMe();
+                        // [FillFix] let the ring finish filling before the area opens
+                        if (fillImage) { fillImage.DOKill(); fillImage.fillAmount = 1f; }
+                        DOVirtual.DelayedCall(.25f, UnlockMe);
                         GiveReward();
 
                         if (achievementTracker)
@@ -121,7 +124,7 @@ namespace IdleChef
             switch (rewardType)
             {
                 case GameEnums.RewardType.Cash:
-                    EconomyManager.Instance.AddCash(100);
+                    EconomyManager.Instance.AddCash(ABTestConfig.Price(100f));
                     break;
                 case GameEnums.RewardType.Gems:
                     EconomyManager.Instance.AddGems(2);
@@ -149,10 +152,20 @@ namespace IdleChef
     {
         if(!Unlocked)
         {
-            price = DataFileHandler.GetItemPrice(priceKey);
-            price = GetPrice() > 0 ? GetPrice() : price;
+            price = BasePrice(); // [ABTest] AB_UnlockPriceMultiplier (default 1 = current)
+            if (GetPrice() > 0)
+            {
+                // [Economy] a remaining price saved under another cost scale is converted, keeping the part
+                // already paid (old saves have no scale = 1, i.e. the previous economy)
+                float savedScale = IdleChefGameData.GetFloat(areaId + "PriceScale");
+                if (savedScale <= 0) savedScale = 1f;
+                price = Mathf.Approximately(savedScale, ABTestConfig.CostScale)
+                    ? GetPrice()
+                    : Mathf.Min(price, Mathf.Round(GetPrice() * ABTestConfig.CostScale / savedScale));
+            }
             UpdatePriceText();
             SavePrice();
+            if (fillImage) fillImage.fillAmount = 1 - (price / BasePrice()); // [FillFix] show progress already paid
         }
     }
 
@@ -175,7 +188,16 @@ namespace IdleChef
 
     void ControlFill()
     {
-        fillImage.fillAmount = 1 - (price / DataFileHandler.GetItemPrice(priceKey));
+        // [FillFix] smooth fill; the last payment always ends exactly full
+        float target = price <= 0 ? 1f : Mathf.Clamp01(1 - (price / BasePrice()));
+        fillImage.DOKill();
+        fillImage.DOFillAmount(target, .15f);
+    }
+
+    // [ABTest] unlock price with the A/B multiplier applied
+    float BasePrice()
+    {
+        return Mathf.Round(DataFileHandler.GetItemPrice(priceKey) * ABTestConfig.UnlockPriceMultiplier);
     }
     
     void SetDeduction()
@@ -199,6 +221,7 @@ namespace IdleChef
     void SavePrice()
     {
         IdleChefGameData.SetFloat(areaId+"Price", price);
+        IdleChefGameData.SetFloat(areaId+"PriceScale", ABTestConfig.CostScale); // [Economy]
     }
 
     float GetPrice()

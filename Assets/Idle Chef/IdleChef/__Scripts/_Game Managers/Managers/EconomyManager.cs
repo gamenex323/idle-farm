@@ -21,11 +21,13 @@ public class EconomyManager : SingletonBase<EconomyManager>
         }
     }
 
-    public void AddCash(float cashValue)
+    // [Daily] only money from SELLING counts for "Earn N Cash" tasks; the free start cash, rewards, pickups,
+    // packs and gifts do not (earned = true only from collected sales cash)
+    public void AddCash(float cashValue, bool earned = false)
     {
         SaveCash(cashValue + GameEconomy);
         IdleChefEventController.onCashChange?.Invoke();
-        IdleChefEventController.AchievementProgressTracker?.Invoke(AchievementType.EarnCash, cashValue);
+        if (earned) IdleChefEventController.AchievementProgressTracker?.Invoke(AchievementType.EarnCash, cashValue);
     }
     
     public void RemoveCash(float deductionAmount)

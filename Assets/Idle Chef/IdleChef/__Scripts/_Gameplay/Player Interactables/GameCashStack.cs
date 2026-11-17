@@ -27,6 +27,7 @@ public class GameCashStack : StackHandler
     {
         if (initialCash)
         {
+            rewardAmount = ABTestConfig.Price(rewardAmount); // [Economy] the free start cash follows the cost scale
             if ( IdleChefGameData.GetInt("OnBoardingCashCollected")>0)
             {
                 gameObject.SetActive(false);
@@ -54,7 +55,7 @@ public class GameCashStack : StackHandler
             {
                 RemoveAllCash();
 
-                MainPlayer.Instance.OnEnterInCashArea(transform.position, rewardAmount);
+                MainPlayer.Instance.OnEnterInCashArea(transform.position, rewardAmount, !initialCash); // start cash is not "earned"
 
                 //if (!initialCash) UnlockingSequence.Instance.EnableChoicePanel();
 

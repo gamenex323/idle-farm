@@ -1,0 +1,33 @@
+{
+    "name": "com.BeanBag.AdsManager.Runtime",
+    "rootNamespace": "",
+    "references": [
+        "GUID:22055a31a00e4c74b9ffd81b4df3d53f",
+        "com.BeanBag.ChartBoost.Runtime",
+        "GUID:0c6002b681f95a840b7d10db37620639",
+        "GUID:f3197c52e0cfcca44a169977a1e1420e",
+        "GUID:ff6de30450f3748908ff580f6ec64d9a",
+        "GUID:df4d9df5526aa444a85bca25caeafe6f",
+        "GUID:85f15cfce2ca30642a9f5c81d4a8cdb5",
+        "GUID:a4cfc1a18fa3a469b96d885db522f42e",
+        "GUID:e53196792e847dd4eb9003c93a693bec",
+        "GUID:00c479e63b1c74419820a39073267645",
+        "GUID:1b8815b138fd94b49a6514a2fd868e11",
+        "GUID:b8d2f7b4fd547024eb008eeef3b9146d",
+        "GUID:431040be7f274394a85291cece6b092e",
+        "GUID:62f3a7fcb06834b46897df2cbcf70b4e",
+        "GUID:ae1faabb035da2b4596a2787676de356",
+        "GUID:824f26c2398e5ca46b7697c44d550a28",
+        "GUID:7d8924c6e6beb44e18f19e8c0b5068cd",
+        "GUID:60bfecf5cb232594891bc622f40d6bed"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

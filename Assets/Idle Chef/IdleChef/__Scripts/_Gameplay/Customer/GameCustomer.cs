@@ -23,6 +23,10 @@ namespace IdleChef
     public int lineNumber;
 
     private ItemPlacementRacks _placementRacks;
+    // [PathFix] racks this customer already shopped at + the last one, so it never walks back to an earlier rack
+    private readonly HashSet<ItemPlacementRacks> _visitedRacks = new HashSet<ItemPlacementRacks>();
+    private ItemPlacementRacks _lastRack;
+    private CustomerRackStandingPoint _lastPoint;
     private CustomerRackStandingPoint _customerRackStandingPoint;
     private InGameCashCounter _inGameCashCounter;
 
@@ -52,6 +56,9 @@ namespace IdleChef
     {
         _placementRacks = null;
         _inGameCashCounter = null;
+        _visitedRacks.Clear();
+        _lastRack = null;
+        _lastPoint = null;
 
         orderCount = TheGameManager.Instance.GetRandomItemBuyCount();
         
@@ -131,6 +138,7 @@ namespace IdleChef
                 if (_customerRackStandingPoint)
                 {
                     _placementRacks = _customerRackStandingPoint.GetComponentInParent<ItemPlacementRacks>();
+                    _visitedRacks.Add(_placementRacks);
                     _placementRacks.AddCustomer(this);
                     SetStackItems(_placementRacks.stackItemNames, _placementRacks.requiredStackItemNames);
                     itemName = _placementRacks.stackItemNames;
@@ -148,6 +156,9 @@ namespace IdleChef
         }
     }
     
+    // [PathFix] Before: the next rack came from a global round-robin, so a customer could go A -> B -> back to A.
+    // Now: go to a rack this customer has NOT visited yet; if every rack was visited (order bigger than the
+    // number of racks), keep buying at the rack it is already standing at; otherwise go to the cash counter.
     void GetTargetOnPurchase()
     {
         states = AiStates.CustomerAiStates.Spawned;
@@ -155,17 +166,17 @@ namespace IdleChef
         switch (states)
         {
             case AiStates.CustomerAiStates.Spawned:
-                _customerRackStandingPoint = TheGameManager.Instance.GetCustomerPoint();
+                _customerRackStandingPoint = TheGameManager.Instance.GetCustomerPointExcluding(_visitedRacks);
+                if (!_customerRackStandingPoint && _lastRack)
+                {
+                    // stay at the same rack (same spot if it is still free)
+                    if (_lastPoint && !_lastPoint.inUse) { _lastPoint.inUse = true; _customerRackStandingPoint = _lastPoint; }
+                    else _customerRackStandingPoint = _lastRack.GetDestination();
+                }
                 if (_customerRackStandingPoint)
                 {
                     _placementRacks = _customerRackStandingPoint.GetComponentInParent<ItemPlacementRacks>();
-
-                    if (_placementRacks.stackItemNames == itemName)
-                    {
-                        _customerRackStandingPoint.inUse = false;
-                       MoveTowardsCashCounter();
-                       return;
-                    }
+                    _visitedRacks.Add(_placementRacks);
                     
                     _placementRacks.AddCustomer(this);
                     SetStackItems(_placementRacks.stackItemNames, _placementRacks.requiredStackItemNames);
@@ -224,6 +235,8 @@ namespace IdleChef
             
             if (currentTime >= buyingTime)
             {
+                _lastRack = _placementRacks;            // [PathFix]
+                _lastPoint = _customerRackStandingPoint;
                 AddStack(_placementRacks.GetLastChildPosition(), _placementRacks.GetLastChildRotation());
                 _placementRacks.RemoveStack(stackItemNames);
                 
@@ -269,7 +282,7 @@ namespace IdleChef
 
     void OnStackAdd()
     {
-        itemsCost += DataFileHandler.GetItemPrice(stackItemNames.ToString());
+        itemsCost += DataFileHandler.GetItemPrice(stackItemNames.ToString()) * ABTestConfig.DishPriceMultiplier; // [ABTest] AB_DishPriceMultiplier
         
         if (CurrentStackCount >= MaxStackCount)
         {
@@ -310,6 +323,17 @@ namespace IdleChef
         states = AiStates.CustomerAiStates.MovingToCashPay;
     }
 
+    // [QueueFix] called by a counter nobody serves: walk to the end of the line at a served counter
+    public void ReassignCashCounter(InGameCashCounter counter)
+    {
+        _inGameCashCounter = counter;
+        target = counter.GetDestination();
+        lineNumber = counter.CustomersOnThiRack;
+        counter.AddCustomer(this);
+        states = AiStates.CustomerAiStates.MovingToCashPay;
+        SetDestination();
+    }
+
     public void CheckOutOnNoItem()
     {
         IdleChefEventController.OnCustomerLose?.Invoke();
@@ -338,9 +362,10 @@ namespace IdleChef
     {
         if (target && agent.enabled)
         {
-            if (states == AiStates.CustomerAiStates.MovingToCashPay)
+            if (states == AiStates.CustomerAiStates.MovingToCashPay && _inGameCashCounter)
             {
-                agent.SetDestination(target.position + (new Vector3(0,0,1f) * lineNumber));
+                // [QueueFix] line up on the customer side of the counter (away from the cashier), not along world +Z
+                agent.SetDestination(_inGameCashCounter.GetQueuePosition(lineNumber));
             }
             else
             {

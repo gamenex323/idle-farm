@@ -17,23 +17,27 @@ namespace IdleChef
             PlantManager.Instance.AddPlant(this);
             
             growing = true;
+            if (ABTestConfig.NewUI && plantType.ToString().ToLower().Contains("wheat")) CropSway.Dress(transform);
             scale = transform.localScale;
             transform.localScale = Vector3.zero;
-            transform.DOScale(scale, .35f).SetEase(Ease.Linear).OnComplete(() =>
+            transform.DOScale(scale, .45f).SetEase(Ease.OutBack).OnComplete(() =>
             {
                 growing = false;
             });
         }
 
 
+        // [HarvestAnim] the crop squashes down quickly instead of vanishing, then pops back with a bounce
         public void OnCutPlant()
         {
             growing = true;
-            transform.localScale = Vector3.zero;
-            transform.DOScale(scale, .35f).SetDelay(1f).SetEase(Ease.Linear).OnComplete(() =>
-            {
-                growing = false;
-            });
+            transform.DOKill();
+            var seq = DOTween.Sequence().SetTarget(transform);
+            seq.Append(transform.DOScale(new Vector3(scale.x * 1.15f, scale.y * .05f, scale.z * 1.15f), .12f).SetEase(Ease.InQuad));
+            seq.AppendCallback(() => transform.localScale = Vector3.zero);
+            seq.AppendInterval(.9f);
+            seq.Append(transform.DOScale(scale, .45f).SetEase(Ease.OutBack));
+            seq.OnComplete(() => growing = false);
         }
         
     }

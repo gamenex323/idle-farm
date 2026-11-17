@@ -26,19 +26,20 @@ public class CropsHarvesterHiringPanel : MonoBehaviour
     private void Start()
     {
         cashButton.onClick.AddListener(OnClickButton);
+        if (cashText) cashText.text = ABTestConfig.Price(200f).ToString("F0"); // [Economy]
     }
 
     void UpdateButtons()
     {
-        cashButton.enabled = EconomyManager.Instance.PlayerHasCash(200f);
+        cashButton.enabled = EconomyManager.Instance.PlayerHasCash(ABTestConfig.Price(200f));
     }
 
     void OnClickButton()
     {
-        if (EconomyManager.Instance.PlayerHasCash(200f))
+        if (EconomyManager.Instance.PlayerHasCash(ABTestConfig.Price(200f)))
         {
             gameObject.SetActive(false);
-            EconomyManager.Instance.RemoveCash(200f);
+            EconomyManager.Instance.RemoveCash(ABTestConfig.Price(200f));
             IdleChefEventController.OnHarvesterHire?.Invoke(id);
             IdleChefEventController.AchievementProgressTracker?.Invoke(AchievementType.HireHarvesters, 1);
         }

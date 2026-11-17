@@ -1,6 +1,7 @@
 //Copyright © 2024 Hub Reactors. All rights reserved.
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -131,14 +132,18 @@ public class StackPositionsController : MonoBehaviour
         for (int count = 0; count < childCount; count++)
         {
             var child = stackPoint.GetChild(count);
-            if (positions.Count == 0)
+            var target = DesiredPosition(count); // also advances the stack height
+            // [StackAnim] items still flying in keep their tween; the rest slide into place instead of snapping
+            if (DG.Tweening.DOTween.IsTweening(child)) continue;
+            bool local = positions.Count == 0;
+            var cur = local ? child.localPosition : child.position;
+            if ((cur - target).sqrMagnitude > .0004f && (cur - target).sqrMagnitude < 4f)
             {
-                child.localPosition = DesiredPosition(count);
+                if (local) DG.Tweening.ShortcutExtensions.DOLocalMove(child, target, .12f).SetEase(DG.Tweening.Ease.OutQuad);
+                else DG.Tweening.ShortcutExtensions.DOMove(child, target, .12f).SetEase(DG.Tweening.Ease.OutQuad);
             }
-            else
-            {
-                child.position = DesiredPosition(count);
-            }
+            else if (local) child.localPosition = target;
+            else child.position = target;
             child.localEulerAngles = stackObjectRotationRotation;
             child.localScale = scale * Vector3.one;
         }
