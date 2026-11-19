@@ -434,7 +434,22 @@ namespace IdleChef
             {
                 var b = FindDeep(root, n);
                 var bi = b ? b.GetComponent<Image>() : null;
-                if (bi && !b.GetComponent<PressScale>()) Candy(bi, UIKit.Blue, UIKit.BlueDark, null, null);
+                // The original labels are baked into the sprites that Candy replaces.
+                bool restore = n == "Restore_BTN";
+                var label = restore ? "RESTORE PURCHASE" : "PRIVACY POLICY";
+                if (bi && !b.GetComponent<PressScale>())
+                    Candy(bi, restore ? UIKit.Gold : UIKit.Blue, restore ? UIKit.GoldDark : UIKit.BlueDark, label, null);
+            }
+
+            var restoreButton = FindDeep(root, "Restore_BTN") as RectTransform;
+            var privacyButton = FindDeep(root, "PrivacyPolicy_BTN") as RectTransform;
+            if (restoreButton && privacyButton && restoreButton.parent == privacyButton.parent &&
+                Mathf.Abs(restoreButton.localPosition.x - privacyButton.localPosition.x) < (restoreButton.rect.width + privacyButton.rect.width) * .5f)
+            {
+                // Leave a visible gap between stacked buttons, including their lower shadows.
+                var position = restoreButton.localPosition;
+                position.y = privacyButton.localPosition.y + privacyButton.rect.yMax - restoreButton.rect.yMin + 32f;
+                restoreButton.localPosition = position;
             }
         }
 

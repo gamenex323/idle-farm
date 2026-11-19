@@ -22278,7 +22278,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -16.2, y: -19.4}
+  m_AnchoredPosition: {x: 313.8, y: 310.6}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &838062249
@@ -30411,6 +30411,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -438.7484
       objectReference: {fileID: 0}
+    - target: {fileID: 4714092733749138535, guid: 09458cb8ea1b44bf3872dda31f20e8d9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4742556525071254840, guid: 09458cb8ea1b44bf3872dda31f20e8d9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 166
@@ -30731,6 +30735,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 7612007713432945526, guid: 09458cb8ea1b44bf3872dda31f20e8d9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 233
+      objectReference: {fileID: 0}
     - target: {fileID: 7685012680943574023, guid: 09458cb8ea1b44bf3872dda31f20e8d9, type: 3}
       propertyPath: m_AnchorMin.x
       value: 1
@@ -30862,6 +30870,10 @@ PrefabInstance:
     - target: {fileID: 8139563192466061706, guid: 09458cb8ea1b44bf3872dda31f20e8d9, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229332234301904157, guid: 09458cb8ea1b44bf3872dda31f20e8d9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 133
       objectReference: {fileID: 0}
     - target: {fileID: 8232729347097849730, guid: 09458cb8ea1b44bf3872dda31f20e8d9, type: 3}
       propertyPath: m_AnchorMax.x
