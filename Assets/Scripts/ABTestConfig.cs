@@ -67,6 +67,34 @@ public static class ABTestConfig
     public static int   RemoveAdPanelEvery    = 4;
     public const string CustomerCountKey         = "customerCount";            // int 3..5, default 5: customers in the store at the start (NewGameplay)
     public static int   CustomerCount         = 5;
+
+    // ---- [CameraTest] RC "cameraPreset": 1 = current camera (default), 2 = Crop to Craft style, 3 = Township style.
+    // Locked per install the first time the game camera starts: new installs get the RC value, players who
+    // already have progress keep the current camera, and nobody's camera changes between sessions.
+    public const string CameraPresetKey = "cameraPreset";
+    const string CameraPresetPref = "NF_CameraPreset";
+    static int _rcCameraPreset = 1;
+    static int _cameraPreset = -1;   // -1 = not decided yet
+
+    public static int CameraPreset
+    {
+        get
+        {
+            if (_cameraPreset < 0)
+            {
+                if (PlayerPrefs.HasKey(CameraPresetPref)) _cameraPreset = Mathf.Clamp(PlayerPrefs.GetInt(CameraPresetPref), 1, 3);
+                else
+                {
+                    bool freshInstall = PlayerPrefs.GetFloat("GameTime", 0f) < 30f;
+                    _cameraPreset = freshInstall ? _rcCameraPreset : 1;
+                    PlayerPrefs.SetInt(CameraPresetPref, _cameraPreset);
+                    PlayerPrefs.Save();
+                    Debug.Log("[ABTest] camera locked: preset=" + _cameraPreset + " (fresh install=" + freshInstall + ")");
+                }
+            }
+            return _cameraPreset;
+        }
+    }
     public static bool  PowerUpsEnabled       = true;  // [RC] powerUps
     public static bool  DoubleRewardEnabled   = true;  // [RC] 2xReward
     public static bool  NewShop               = true;  // [RC] newShop
@@ -160,6 +188,7 @@ public static class ABTestConfig
             NewUI = ReadBool(rc, NewUIKey, ReadBool(rc, "NewUI", true)); // key missing -> new UI
             RemoveAdPanelEvery = Mathf.Max(0, ReadInt(rc, RemoveAdPanelKey, 4));
             CustomerCount = Mathf.Clamp(ReadInt(rc, CustomerCountKey, 5), 3, 5);
+            _rcCameraPreset = Mathf.Clamp(ReadInt(rc, CameraPresetKey, 1), 1, 3);
             PowerUpsEnabled = ReadBool(rc, PowerUpsKey, true);
             DoubleRewardEnabled = ReadBool(rc, DoubleRewardKey, true);
             NewShop = ReadBool(rc, NewShopKey, true);

@@ -48,6 +48,52 @@ public class MainCameraController : MonoBehaviour
     private void Start()
     {
         cameraVariation = cameraVariations[currentCameraVariation];
+        ApplyPreset();
+    }
+
+    // ---- [CameraTest] RC "cameraPreset" (locked per install in ABTestConfig). 1 = the scene camera above,
+    // unchanged. 2 = Crop to Craft style: 45 deg diagonal, 43 deg tilt, narrow 40 deg lens from farther away.
+    // 3 = Township style: 45 deg diagonal, 52 deg tilt, 45 deg lens, closer, pulls back a little per new shelf.
+    // Pans use cameraVariation, so the unlock pans follow the preset too.
+    private int _preset = 1;
+    private float _presetZoom = 1f, _nextZoomCheck;
+
+    private void ApplyPreset()
+    {
+        _preset = ABTestConfig.CameraPreset;
+        if (_preset <= 1) return;
+        var cam = GetComponentInChildren<Camera>(true);
+        if (cam) cam.fieldOfView = _preset == 2 ? 40f : 45f;
+        cameraVariation = BuildPreset(_preset, 1f);
+        transform.eulerAngles = cameraVariation.rotationOffset;
+        if (target) transform.position = target.position + cameraVariation.offset; // start in place, no drift
+    }
+
+    private static CameraVariation BuildPreset(int preset, float zoom)
+    {
+        float tilt = preset == 2 ? 43f : 52f;
+        float yaw = 135f;
+        float dist = (preset == 2 ? 46f : 34f) * zoom; // C2C stays inside the 50 m shadow range
+        float lift = preset == 2 ? 1.6f : 2.6f; // aim this far in front of the player -> player sits a bit above centre
+        var fwd = Quaternion.Euler(tilt, yaw, 0f) * Vector3.forward;
+        var flat = new Vector3(fwd.x, 0f, fwd.z).normalized;
+        return new CameraVariation
+        {
+            offset = -flat * lift - fwd * dist,
+            rotationOffset = new Vector3(tilt, yaw, 0f),
+            lookAt = false
+        };
+    }
+
+    private void UpdatePresetZoom()
+    {
+        if (_preset != 3 || Time.time < _nextZoomCheck) return;
+        _nextZoomCheck = Time.time + 1f;
+        var gm = TheGameManager.Instance;
+        float z = gm ? Mathf.Min(1.2f, 1f + .05f * Mathf.Max(0, gm.RackCount - 1)) : 1f;
+        if (Mathf.Approximately(z, _presetZoom)) return;
+        _presetZoom = z;
+        cameraVariation.offset = BuildPreset(3, z).offset; // the follow below eases to it
     }
 
 
@@ -60,6 +106,8 @@ public class MainCameraController : MonoBehaviour
     {
         if (target == null || paning)
             return;
+
+        UpdatePresetZoom();
 
        
         Vector3 desiredPosition = target.position + cameraVariation.offset;
