@@ -67,7 +67,7 @@ namespace IdleChef
 
         void SetupHud()
         {
-            Transform settings = null, quest = null, ach = null, mart = null, mini = null, noAds = null, shop = null, msg = null, alarm = null, adBreak = null;
+            Transform settings = null, quest = null, ach = null, mart = null, mini = null, noAds = null, shop = null, alarm = null, adBreak = null;
             foreach (var t in FindObjectsByType<RectTransform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 switch (t.name)
@@ -79,15 +79,12 @@ namespace IdleChef
                     case "MiniGame": if (t.GetComponent<Button>()) mini = t; break;
                     case "RemoveAds_BTN": noAds = t; break;
                     case "Shop_BTN": shop = t; break;
-                    case "Onboarding Msg": msg = t; break;
                     case "Alarm": alarm = t; break;
                     case "Ad Break": adBreak = t; break;
                 }
             }
             if (mini) mini.gameObject.SetActive(false); // [HUD] gift / mini game button removed
-            // [Tutorial] smaller tutorial / alarm strips ("Unlock the field", "Pick burger" ...)
-            // ("You are losing customers" alarm was too small: kept bigger)
-            if (msg) msg.localScale = Vector3.one * .64f; // tutorial strip (.6 too small, .68 / .75 too big)
+            // Keep the existing alarm and ad-break strip sizes.
             if (alarm) alarm.localScale = Vector3.one * .88f;
             if (adBreak) adBreak.localScale = Vector3.one * .75f;
             if (!settings || !shop) return;
@@ -283,6 +280,8 @@ namespace IdleChef
             _tutorialMsg = typeof(IdleChefOnboarding).GetField("displayMsg", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(ob) as GameObject;
             _tutorialText = typeof(IdleChefOnboarding).GetField("onBoardingText", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(ob) as TMP_Text;
             if (!_tutorialMsg) return;
+            // Use the manager's actual tutorial; the worker panel has another "Onboarding Msg".
+            _tutorialMsg.transform.localScale = Vector3.one;
             _tutorialGroup = _tutorialMsg.GetComponent<CanvasGroup>() ? _tutorialMsg.GetComponent<CanvasGroup>() : _tutorialMsg.AddComponent<CanvasGroup>();
         }
 
