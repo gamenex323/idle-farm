@@ -1303,7 +1303,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: admobBannerID
-      value: 
+      value: ca-app-pub-3679576828463889/3835800624
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: enableAdCheck
@@ -1371,11 +1371,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: 'admobAppOpenID.Array.data[0]'
-      value: ca-app-pub-3679576828463889/4880596394
+      value: ca-app-pub-3679576828463889/3966279676
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: 'admobRewardedID.Array.data[0]'
-      value: ca-app-pub-3679576828463889/7838782281
+      value: ca-app-pub-3679576828463889/9912740924
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: admobInterstitialID.Array.size
@@ -1383,7 +1383,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: 'admobInterstitialID.Array.data[0]'
-      value: ca-app-pub-3679576828463889/9151863959
+      value: ca-app-pub-3679576828463889/6733426703
       objectReference: {fileID: 0}
     - target: {fileID: 3273942790599858558, guid: 7f47f3f0acfd8ac40adc14a9e6fa012f, type: 3}
       propertyPath: admobStaticInterstitialID.Array.size
