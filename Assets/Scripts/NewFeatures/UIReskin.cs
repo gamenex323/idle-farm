@@ -80,7 +80,17 @@ namespace IdleChef
                 foreach (var img in canvas.GetComponentsInChildren<Image>(true))
                     if (img.sprite && CardSprites.Contains(img.sprite.name)) _panels.Add(img.transform);
                 foreach (var t in canvas.GetComponentsInChildren<RectTransform>(true))
+                {
                     if (t.name == "WorkerUpgradesPanel" || t.name == "ShopPanel") _panels.Add(t);
+                    if (t.name == "PrivacyPolicy_BTN")
+                    {
+                        var button = t.GetComponent<Button>();
+                        if (!button) continue;
+                        // Wire the policy link for both UI variants without adding duplicate listeners.
+                        button.onClick.RemoveListener(OpenPrivacyPolicy);
+                        button.onClick.AddListener(OpenPrivacyPolicy);
+                    }
+                }
             }
             if (!ABTestConfig.NewUI) return;
             foreach (var canvas in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
@@ -91,6 +101,8 @@ namespace IdleChef
             }
             foreach (var scope in _cardScopes) if (scope) StyleTexts(scope);
         }
+
+        static void OpenPrivacyPolicy() => Application.OpenURL("https://alnasrinnovations.com/privacy-policy/");
 
         // Crop to Craft-like text: one heavy rounded-sans font, dark brown on the light cards, white with a dark
         // outline on coloured buttons and on progress bars
